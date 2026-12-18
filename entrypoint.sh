@@ -9,4 +9,4 @@ fi
 cp -f /opt/omp/omp-server /data/omp-server
 [ -d /opt/omp/components ] && cp -rf /opt/omp/components/. /data/components/
 # shellcheck disable=SC2086
-exec stdbuf -oL -eL ./omp-server $EXTRA_ARGS
+exec ./omp-server $EXTRA_ARGS
