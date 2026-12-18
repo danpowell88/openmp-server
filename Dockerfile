@@ -1,8 +1,8 @@
 # open.mp (GTA: San Andreas multiplayer, SA-MP compatible) server from the official Linux release.
 FROM debian:trixie-slim AS fetch
 ARG OMP_URL=https://github.com/openmultiplayer/open.mp/releases/download/v1.6.7.3218/open.mp-linux-x86.tar.gz
-# sha256 of the release tarball; empty = not checked (printed in the build log).
-ARG OMP_SHA256=
+# sha256 of the official release tarball (checked at build time).
+ARG OMP_SHA256=0f7bfe70bb68ea780fe24a910b69412046e53d10feb65a9d4a9de8ff1f7f1329
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /omp.tar.gz "$OMP_URL" && sha256sum /omp.tar.gz && \
     if [ -n "$OMP_SHA256" ]; then echo "$OMP_SHA256  /omp.tar.gz" | sha256sum -c -; fi && \
